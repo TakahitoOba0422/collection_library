@@ -12,6 +12,8 @@ type Props = {
 export function CollectionsList({ collections }: Props) {
   const [searchText, setSearchText] = useState<string>("");
   const [selectedCategories, setSelectedCategories] = useState<string>("all");
+  const [selectSort, setSelectSort] = useState<string>("default");
+  const sortField = ["default", "nameAsc", "nameDesc", "yearAsc", "yearDesc"];
 
   const categories = [
     "all",
@@ -32,6 +34,26 @@ export function CollectionsList({ collections }: Props) {
     return searchableText.toLowerCase().includes(searchText.trim().toLowerCase()) && (
       selectedCategories === "all" || collection.category.includes(selectedCategories)
     );
+  });
+
+  const sortedCollections = [...filterCollections].sort((a, b) => {
+    if(selectSort === "nameAsc") {
+      return a.name.localeCompare(b.name);
+    } else if(selectSort === "nameDesc") {
+      return b.name.localeCompare(a.name);
+    } else if(selectSort === "yearAsc") {
+      if (!a.release && !b.release) return 0;
+      if (!a.release) return 1;
+      if (!b.release) return -1;
+      return a.release.localeCompare(b.release);
+    } else if(selectSort === "yearDesc") {
+      if (!a.release && !b.release) return 0;
+      if (!a.release) return -1;
+      if (!b.release) return 1;
+      return b.release.localeCompare(a.release);
+    } else {
+      return 0;
+    }
   });
 
   return (
@@ -59,8 +81,17 @@ export function CollectionsList({ collections }: Props) {
             </option>
           ))}
         </select>
+        <select 
+          value={selectSort}
+          onChange={(e)=> setSelectSort(e.target.value)}>
+            {sortField.map((item) => (
+                <option value={item} key={item}>
+                  {item}
+                </option>
+            ))}
+        </select>
       </search>
-        {filterCollections.map((collection) => (
+        {sortedCollections.map((collection) => (
           <Link
             key={collection.slug}
             href={`/collections/${collection.slug}`}

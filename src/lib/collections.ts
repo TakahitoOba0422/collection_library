@@ -18,9 +18,7 @@ const CONTENT_DIR = path.join(
 
 // コレクション一覧を取得
 export function getAllCollections(): Collection[] {
-  const files = fs
-    .readdirSync(CONTENT_DIR)
-    .filter((file) => file.endsWith(".mdx"));
+  const files = fs.readdirSync(CONTENT_DIR).filter((file) => file.endsWith(".mdx"));
 
   return files.map((file) => {
     const filePath = path.join(CONTENT_DIR, file);
@@ -28,23 +26,30 @@ export function getAllCollections(): Collection[] {
     const { data } = matter(source);
 
     return collectionSchema.parse(data);
-  }).sort((a, b) => a.name.localeCompare(b.name));
+  })
 }
 
 // slugを指定して詳細を取得
 export function getCollectionBySlug(
   slug: string
 ): CollectionDetail | null {
-  // slugをファイル名として使用
-  const filePath = path.join(
-    CONTENT_DIR,
-    `${slug}.mdx`
-  );
+  const files = fs.readdirSync(CONTENT_DIR).filter((file) => file.endsWith(".mdx"));
+  const file = files.find((file) => {
+    const filePath = path.join(CONTENT_DIR, file);
+    const source = fs.readFileSync(filePath, "utf8");
+    const { data } = matter(source);
+
+    return data.slug === slug
+
+  });
 
   // ファイルが存在しない場合
-  if (!fs.existsSync(filePath)) {
+  if (!file) {
     return null;
   }
+
+  const filePath = path.join(CONTENT_DIR, file);
+
 
   // MDXファイルを読み込む
   const source = fs.readFileSync(filePath, "utf8");
@@ -54,11 +59,6 @@ export function getCollectionBySlug(
 
   // Frontmatterを検証
   const collection = collectionSchema.parse(data);
-
-  // ファイル名とslugの一致を確認
-  if (collection.slug !== slug) {
-    throw new Error(`Slug mismatch: ${slug}`);
-  }
 
   return {
     ...collection,

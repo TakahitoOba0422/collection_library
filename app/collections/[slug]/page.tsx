@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { getAllCollections, getCollectionBySlug } from "@/lib/collections";
 import { MDXContent } from "@/components/mdx-content";
+export const instant = false;
 
 type Props = {
   params: Promise<{
