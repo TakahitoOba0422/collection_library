@@ -22,17 +22,13 @@ export function getAllCollections(): Collection[] {
     .readdirSync(CONTENT_DIR)
     .filter((file) => file.endsWith(".mdx"));
 
-  return files
-    .map((file) => {
-      const filePath = path.join(CONTENT_DIR, file);
+  return files.map((file) => {
+    const filePath = path.join(CONTENT_DIR, file);
+    const source = fs.readFileSync(filePath, "utf8");
+    const { data } = matter(source);
 
-      const source = fs.readFileSync(filePath, "utf8");
-
-      const { data } = matter(source);
-
-      return collectionSchema.parse(data);
-    })
-    .sort((a, b) => a.name.localeCompare(b.name));
+    return collectionSchema.parse(data);
+  }).sort((a, b) => a.name.localeCompare(b.name));
 }
 
 // slugを指定して詳細を取得
