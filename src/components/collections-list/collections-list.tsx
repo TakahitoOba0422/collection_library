@@ -13,7 +13,14 @@ export function CollectionsList({ collections }: Props) {
   const [searchText, setSearchText] = useState<string>("");
   const [selectedCategories, setSelectedCategories] = useState<string>("all");
   const [selectSort, setSelectSort] = useState<string>("default");
-  const sortField = ["default", "nameAsc", "nameDesc", "yearAsc", "yearDesc"];
+  
+  const sortField = [
+    { value: "default", label: "登録順" },
+    { value: "nameAsc", label: "名前順（昇順）" },
+    { value: "nameDesc", label: "名前順（降順）" },
+    { value: "yearAsc", label: "発売日順（古い順）" },
+    { value: "yearDesc", label: "発売日順（新しい順）" },
+  ];
 
   const categories = [
     "all",
@@ -85,45 +92,48 @@ export function CollectionsList({ collections }: Props) {
           value={selectSort}
           onChange={(e)=> setSelectSort(e.target.value)}>
             {sortField.map((item) => (
-                <option value={item} key={item}>
-                  {item}
-                </option>
+              <option value={item.value} key={item.value}>
+                {item.label}
+              </option>
             ))}
         </select>
       </search>
-        {sortedCollections.map((collection) => (
-          <Link
-            key={collection.slug}
-            href={`/collections/${collection.slug}`}
-          >
-            <div>
-              <Image
-                src={collection.img}
-                alt={collection.name}
-                width={400}
-                height={400}
-              />
-
-              <h2>{collection.name}</h2>
-
-              {collection.artist && (
-                <p>Artist: {collection.artist}</p>
-              )}
-
-              {collection.brand && (
-                <p>Brand: {collection.brand}</p>
-              )}
-
-              <div>
-                {collection.category.map((category) => (
-                  <span key={category}>
-                    {category}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </Link>
-        ))}
+      <div>
+        <p>件数：{sortedCollections.length}件</p>
       </div>
+      {sortedCollections.map((collection) => (
+        <Link
+          key={collection.slug}
+          href={`/collections/${collection.slug}`}
+        >
+          <div>
+            <Image
+              src={collection.img}
+              alt={collection.name}
+              width={400}
+              height={400}
+            />
+
+            <h2>{collection.name}</h2>
+
+            {collection.artist && (
+              <p>Artist: {collection.artist}</p>
+            )}
+
+            {collection.brand && (
+              <p>Brand: {collection.brand}</p>
+            )}
+
+            <div>
+              {collection.category.map((category) => (
+                <span key={category}>
+                  {category}
+                </span>
+              ))}
+            </div>
+          </div>
+        </Link>
+      ))}
+    </div>
   )
 }
