@@ -14,27 +14,14 @@ export default function CollectionItem({ collection }: Props) {
           <Image
             src={collection.img}
             alt={collection.name}
-            width={400}
-            height={400}
+            width={300}
+            height={300}
+            className="aspect-square w-full object-cover transition group-hover:opacity-90"
           />
 
-          <h2>{collection.name}</h2>
-
-          {collection.artist && (
-            <p>Artist: {collection.artist}</p>
-          )}
-
-          {collection.brand && (
-            <p>Brand: {collection.brand}</p>
-          )}
-
-          <div>
-            {collection.category.map((category) => (
-              <span key={category}>
-                {category}
-              </span>
-            ))}
-          </div>
+          <h2 className="mt-2 text-base font-medium text-gray-800">
+            {collection.name}
+          </h2>
         </div>
       </Link>
     </li>

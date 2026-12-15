@@ -23,22 +23,18 @@ export default function CollectionSearch({
 }: Props) {
   return (
     <>
-      <search>
+      <search className="flex flex-col gap-3 md:flex-row md:items-strech">
         <input 
           type="text" 
+          placeholder="検索"
           value={searchText}
           onChange={(e) => setSearchText(e.target.value)}
-          style={{
-            width: "100%",
-            padding: "8px",
-            marginBottom: "16px",
-            borderRadius: "4px",
-            border: "1px solid #ccc",
-          }}
+          className="w-full rounded-lg border border-gray-300 px-4 py-2.5 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 md:flex-1"
         />
         <select 
           value={selectedCategories}
           onChange={(e)=> setSelectedCategories(e.target.value)}
+          className="w-full min-h-[46px] rounded-lg border border-gray-300 bg-white px-4 py-2.5 md:w-40 md:min-h-auto"
         >
           {categories.map((category) => (
             <option value={category} key={category}>
@@ -48,7 +44,9 @@ export default function CollectionSearch({
         </select>
         <select 
           value={selectSort}
-          onChange={(e)=> setSelectSort(e.target.value)}>
+          onChange={(e)=> setSelectSort(e.target.value)}
+          className="w-full min-h-[46px] rounded-lg border border-gray-300 bg-white px-4 py-2.5 md:w-48 md:min-h-auto"
+        >
             {sortField.map((item) => (
               <option value={item.value} key={item.value}>
                 {item.label}
@@ -58,6 +56,7 @@ export default function CollectionSearch({
         <button 
           type="button"
           onClick={clearSearch}
+          className="w-full min-h-[46px] rounded-lg bg-gray-200 px-5 py-2.5 font-medium transition hover:bg-gray-300 md:w-auto md:min-h-auto"
         >
           クリア
         </button>

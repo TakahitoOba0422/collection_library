@@ -6,7 +6,6 @@ export default function Home() {
 
   return (
     <main>
-      <h1>Collection Library</h1>
       <CollectionsList collections={collections} />
     </main>
   );

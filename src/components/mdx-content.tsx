@@ -22,14 +22,14 @@ function MdxImage({ src, alt }: MdxImageProps) {
       alt={alt ?? ""}
       width={1200}
       height={800}
-      className="h-auto max-w-full rounded-lg"
+      className="h-auto w-full max-w-full md:w-1/2"
     />
   );
 }
 
 export function MDXContent({ source }: Props) {
   return (
-    <article className="max-w-none">
+    <article className="max-w-none [&>*]:mt-3">
       <MDXRemote
         source={source}
         components={{

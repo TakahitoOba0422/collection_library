@@ -36,10 +36,10 @@ export function CollectionsList({ collections }: Props) {
         sortField={sortField}
         clearSearch={clearSearch}
       />
-      <div>
+      <div className="mt-5 text-right">
         <p>件数：{sortedCollections.length}件</p>
       </div>
-      <ul>
+      <ul className="grid grid-cols-1 gap-10 md:grid-cols-3 mt-5 mb-7">
         {sortedCollections.map((collection) => (
           <CollectionItem key={collection.slug} collection={collection} />
         ))}
