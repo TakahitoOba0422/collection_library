@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import fs from "node:fs";
-import { getAllCollections } from "./collections";
+import { getAllCollections, getCollectionBySlug } from "./collections";
 
 beforeEach(() => {
   vi.resetAllMocks();
@@ -105,3 +105,70 @@ category:
     expect(() => getAllCollections()).toThrow();
   });
 });
+
+describe("getCollectionBySlug", () => {
+  it("slugに一致するデータが存在する", () => {
+    vi.mocked(fs.readdirSync).mockReturnValue([
+      "0001-sample.mdx",
+    ] as never);
+
+    vi.mocked(fs.readFileSync).mockReturnValue(`---
+slug: sample
+name: サンプル
+img: /images/sample.jpg
+category:
+  - figure
+---
+サンプルの説明文
+`);
+
+    const result = getCollectionBySlug("sample");
+
+    expect(result).not.toBeNull();
+    if (!result) return;
+
+    expect(result.slug).toBe("sample");
+    expect(result.name).toBe("サンプル");
+    expect(result.img).toBe("/images/sample.jpg");
+    expect(result.category).toEqual(["figure"]);
+    expect(result.description.trim()).toBe("サンプルの説明文");
+  });
+
+  it("slugに一致するデータが存在しない", () => {
+    vi.mocked(fs.readdirSync).mockReturnValue([
+      "0001-sample.mdx",
+    ] as never);
+
+      vi.mocked(fs.readFileSync).mockReturnValue(`---
+slug: sample
+name: サンプル
+img: /images/sample.jpg
+category:
+  - figure
+---
+サンプルの説明文
+`);
+
+    const result = getCollectionBySlug("not-found");
+    
+    expect(result).toBeNull();
+  });
+
+  it("Frontmatterのデータが不正な場合", () => {
+    vi.mocked(fs.readdirSync).mockReturnValue([
+      "0001-sample.mdx",
+    ] as never);
+
+    vi.mocked(fs.readFileSync).mockReturnValue(`---
+slug: sample
+name: 1
+img: /images/sample.jpg
+category:
+  - figure
+---
+サンプルの説明文
+`);
+
+    expect(() => getCollectionBySlug("sample")).toThrow();
+  })
+})

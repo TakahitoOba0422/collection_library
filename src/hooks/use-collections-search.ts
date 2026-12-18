@@ -54,8 +54,8 @@ export function useCollectionsSearch(collections: Collection[]) {
       return a.release.localeCompare(b.release);
     } else if(selectSort === "yearDesc") {
       if (!a.release && !b.release) return 0;
-      if (!a.release) return -1;
-      if (!b.release) return 1;
+      if (!a.release) return 1;
+      if (!b.release) return -1;
       return b.release.localeCompare(a.release);
     } else {
       return 0;
