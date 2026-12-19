@@ -1,4 +1,3 @@
-
 import { z } from "zod";
 
 export const collectionSchema = z.object({
@@ -11,6 +10,4 @@ export const collectionSchema = z.object({
   category: z.array(z.string()).default([]),
 });
 
-export type CollectionFrontmatter = z.infer<
-  typeof collectionSchema
->;
+export type CollectionFrontmatter = z.infer<typeof collectionSchema>;

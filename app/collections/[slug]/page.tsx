@@ -1,7 +1,7 @@
-import { notFound } from"next/navigation";
-import Image from"next/image";
-import { getAllCollections, getCollectionBySlug } from"@/lib/collections";
-import { MDXContent } from"@/components/mdx-content";
+import { notFound } from "next/navigation";
+import Image from "next/image";
+import { getAllCollections, getCollectionBySlug } from "@/lib/collections";
+import { MDXContent } from "@/components/mdx-content";
 
 export const instant = false;
 
@@ -41,26 +41,18 @@ export default async function CollectionDetailPage({ params }: Props) {
         </div>
 
         <div>
-          <h1 className="mb-4 text-2xl font-bold">
-            {collection.name}
-          </h1>
+          <h1 className="mb-4 text-2xl font-bold">{collection.name}</h1>
 
           {collection.artist && (
-            <p className="mb-2">
-              Artist: {collection.artist}
-            </p>
+            <p className="mb-2">Artist: {collection.artist}</p>
           )}
 
           {collection.brand && (
-            <p className="mb-2">
-              Brand: {collection.brand}
-            </p>
+            <p className="mb-2">Brand: {collection.brand}</p>
           )}
 
           {collection.release && (
-            <p className="mb-2">
-              Release: {collection.release}
-            </p>
+            <p className="mb-2">Release: {collection.release}</p>
           )}
 
           {collection.category.length > 0 && (

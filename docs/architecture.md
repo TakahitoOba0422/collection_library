@@ -6,15 +6,15 @@
 
 ## 2. Technology Stack
 
-| 項目 | 技術 |
-|---|---|
-| Framework | Next.js |
-| Language | TypeScript |
-| Styling | Tailwind CSS |
-| Content | MDX |
-| Frontmatter Parser | gray-matter |
-| Validation | Zod |
-| MDX Renderer | next-mdx-remote |
+| 項目                 | 技術                                        |
+| -------------------- | ------------------------------------------- |
+| Framework            | Next.js                                     |
+| Language             | TypeScript                                  |
+| Styling              | Tailwind CSS                                |
+| Content              | MDX                                         |
+| Frontmatter Parser   | gray-matter                                 |
+| Validation           | Zod                                         |
+| MDX Renderer         | next-mdx-remote                             |
 | Hosting / Deployment | GitHub Actions 対応の静的ホスティングを予定 |
 
 ## 3. Architecture Policy

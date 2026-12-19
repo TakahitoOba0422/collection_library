@@ -17,17 +17,15 @@ export function useCollectionsSearch(collections: Collection[]) {
   // MDXに登録されているカテゴリから検索カテゴリ配列を作成
   const categories = [
     "all",
-    ...new Set(
-      collections.flatMap((collection) => collection.category)
-    ),
-  ]
+    ...new Set(collections.flatMap((collection) => collection.category)),
+  ];
 
   const clearSearch = () => {
     setSearchText("");
     setSelectedCategories("all");
     setSelectSort("default");
-  }
-  
+  };
+
   const filterCollections = collections.filter((collection) => {
     const searchableText = [
       collection.name,
@@ -37,22 +35,24 @@ export function useCollectionsSearch(collections: Collection[]) {
       collection.slug,
     ].join(" ");
 
-    return searchableText.toLowerCase().includes(searchText.trim().toLowerCase()) && (
-      selectedCategories === "all" || collection.category.includes(selectedCategories)
+    return (
+      searchableText.toLowerCase().includes(searchText.trim().toLowerCase()) &&
+      (selectedCategories === "all" ||
+        collection.category.includes(selectedCategories))
     );
   });
 
   const sortedCollections = [...filterCollections].sort((a, b) => {
-    if(selectSort === "nameAsc") {
+    if (selectSort === "nameAsc") {
       return a.name.localeCompare(b.name);
-    } else if(selectSort === "nameDesc") {
+    } else if (selectSort === "nameDesc") {
       return b.name.localeCompare(a.name);
-    } else if(selectSort === "yearAsc") {
+    } else if (selectSort === "yearAsc") {
       if (!a.release && !b.release) return 0;
       if (!a.release) return 1;
       if (!b.release) return -1;
       return a.release.localeCompare(b.release);
-    } else if(selectSort === "yearDesc") {
+    } else if (selectSort === "yearDesc") {
       if (!a.release && !b.release) return 0;
       if (!a.release) return 1;
       if (!b.release) return -1;

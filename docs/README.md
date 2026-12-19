@@ -4,12 +4,12 @@
 
 ## ドキュメント一覧
 
-| ファイル | 内容 |
-|---|---|
-| [architecture.md](./architecture.md) | システム構成・技術選定 |
-| [data-design.md](./data-design.md) | コレクションのデータ設計 |
-| [mdx-guide.md](./mdx-guide.md) | MDX の記述ルール |
-| [development.md](./development.md) | 開発・Git 運用ルール |
+| ファイル                             | 内容                     |
+| ------------------------------------ | ------------------------ |
+| [architecture.md](./architecture.md) | システム構成・技術選定   |
+| [data-design.md](./data-design.md)   | コレクションのデータ設計 |
+| [mdx-guide.md](./mdx-guide.md)       | MDX の記述ルール         |
+| [development.md](./development.md)   | 開発・Git 運用ルール     |
 
 ## 基本方針
 

@@ -2,10 +2,10 @@
 
 ## 1. Branch Strategy
 
-| Branch | Purpose |
-|---|---|
-| main | 本番環境 |
-| develop | 開発統合 |
+| Branch    | Purpose          |
+| --------- | ---------------- |
+| main      | 本番環境         |
+| develop   | 開発統合         |
 | feature/* | 機能開発・作業用 |
 
 ## 2. Development Flow
@@ -40,14 +40,14 @@ Deploy
 
 以下の prefix を使用する。
 
-| Prefix | Purpose |
-|---|---|
-| feat | 機能追加 |
-| fix | バグ修正 |
-| docs | ドキュメント変更 |
-| style | スタイル変更 |
+| Prefix   | Purpose          |
+| -------- | ---------------- |
+| feat     | 機能追加         |
+| fix      | バグ修正         |
+| docs     | ドキュメント変更 |
+| style    | スタイル変更     |
 | refactor | リファクタリング |
-| chore | 環境・設定変更 |
+| chore    | 環境・設定変更   |
 
 例：
 

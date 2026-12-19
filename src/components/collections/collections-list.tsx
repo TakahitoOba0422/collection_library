@@ -45,5 +45,5 @@ export function CollectionsList({ collections }: Props) {
         ))}
       </ul>
     </div>
-  )
+  );
 }

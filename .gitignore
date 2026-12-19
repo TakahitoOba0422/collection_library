@@ -16,6 +16,10 @@
 # next.js
 /.next/
 /out/
+build/
+node_modules/
+coverage/
+package-lock.json
 
 # production
 /build

@@ -8,17 +8,17 @@ describe("collectionSchema", () => {
       name: "サンプル",
       img: "/images/sample.jpg",
       category: ["figure"],
-    }
+    };
 
     const result = collectionSchema.safeParse(data);
 
     expect(result.success).toBe(true);
   });
-  
+
   it("slugにstring以外を渡した場合バリデーションエラーになる", () => {
     const data = {
       slug: 1,
-    }
+    };
 
     const result = collectionSchema.safeParse(data);
     expect(result.success).toBe(false);
@@ -27,7 +27,7 @@ describe("collectionSchema", () => {
   it("nameにstring以外を渡した場合バリデーションエラーになる", () => {
     const data = {
       name: 1,
-    }
+    };
 
     const result = collectionSchema.safeParse(data);
     expect(result.success).toBe(false);
@@ -36,7 +36,7 @@ describe("collectionSchema", () => {
   it("imgに/images/から始まらないパスを渡した場合バリデーションエラーになる", () => {
     const data = {
       img: "/image/sample.jpg",
-    }
+    };
 
     const result = collectionSchema.safeParse(data);
     expect(result.success).toBe(false);
@@ -44,14 +44,14 @@ describe("collectionSchema", () => {
 
   it("categoryを省略した場合、空配列が補完される", () => {
     const data = {
-        slug: "sample",
-        name: "サンプル",
-        img: "/images/sample.jpg",
-    }
+      slug: "sample",
+      name: "サンプル",
+      img: "/images/sample.jpg",
+    };
 
     const result = collectionSchema.safeParse(data);
     expect(result.success).toBe(true);
-    if(result.success) {
+    if (result.success) {
       expect(result.data.category).toEqual([]);
     }
   });

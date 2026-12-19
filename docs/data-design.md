@@ -8,16 +8,16 @@
 
 ## 2. Data Fields
 
-| Field | Type | Required | Description |
-|---|---|---|---|
-| slug | string | Yes | URL用の識別子 |
-| name | string | Yes | コレクション名 |
-| img | string | Yes | メイン画像のパス |
-| artist | string | No | アーティスト・デザイナー |
-| brand | string | No | ブランド・メーカー |
-| release | string | No | 発売日・発売時期 |
-| category | string[] | Yes | 複数カテゴリ |
-| description | MDX | No | 詳細説明・画像・自由記述 |
+| Field       | Type     | Required | Description              |
+| ----------- | -------- | -------- | ------------------------ |
+| slug        | string   | Yes      | URL用の識別子            |
+| name        | string   | Yes      | コレクション名           |
+| img         | string   | Yes      | メイン画像のパス         |
+| artist      | string   | No       | アーティスト・デザイナー |
+| brand       | string   | No       | ブランド・メーカー       |
+| release     | string   | No       | 発売日・発売時期         |
+| category    | string[] | Yes      | 複数カテゴリ             |
+| description | MDX      | No       | 詳細説明・画像・自由記述 |
 
 ## 3. MDX File Management
 

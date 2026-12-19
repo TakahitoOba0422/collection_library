@@ -10,9 +10,7 @@ vi.mock("node:fs");
 
 describe("getAllCollections", () => {
   it("コレクション一覧を取得できる", () => {
-    vi.mocked(fs.readdirSync).mockReturnValue([
-      "0001-sample.mdx",
-    ] as never);
+    vi.mocked(fs.readdirSync).mockReturnValue(["0001-sample.mdx"] as never);
 
     vi.mocked(fs.readFileSync).mockReturnValue(`---
 slug: sample
@@ -34,11 +32,10 @@ category:
   it("コレクション一覧から複数mdxを取得できる", () => {
     vi.mocked(fs.readdirSync).mockReturnValue([
       "0001-sample.mdx",
-      "0002-sample.mdx"
+      "0002-sample.mdx",
     ] as never);
 
-    vi.mocked(fs.readFileSync)
-  .mockReturnValueOnce(`---
+    vi.mocked(fs.readFileSync).mockReturnValueOnce(`---
 slug: sample
 name: サンプル
 img: /images/sample.jpg
@@ -46,8 +43,7 @@ category:
   - figure
 ---
 サンプルの説明文
-`)
-  .mockReturnValueOnce(`---
+`).mockReturnValueOnce(`---
 slug: sample-2
 name: サンプル2
 img: /images/sample-2.jpg
@@ -79,8 +75,7 @@ category:
   });
 
   it("mdxが0件の場合空配列を返す", () => {
-    vi.mocked(fs.readdirSync).mockReturnValue([
-    ] as never);
+    vi.mocked(fs.readdirSync).mockReturnValue([] as never);
 
     const result = getAllCollections();
 
@@ -88,9 +83,7 @@ category:
   });
 
   it("Frontmatterが不正な場合、エラーになる", () => {
-    vi.mocked(fs.readdirSync).mockReturnValue([
-      "0001-sample.mdx",
-    ] as never);
+    vi.mocked(fs.readdirSync).mockReturnValue(["0001-sample.mdx"] as never);
 
     vi.mocked(fs.readFileSync).mockReturnValue(`---
 slug: 123
@@ -108,9 +101,7 @@ category:
 
 describe("getCollectionBySlug", () => {
   it("slugに一致するデータが存在する", () => {
-    vi.mocked(fs.readdirSync).mockReturnValue([
-      "0001-sample.mdx",
-    ] as never);
+    vi.mocked(fs.readdirSync).mockReturnValue(["0001-sample.mdx"] as never);
 
     vi.mocked(fs.readFileSync).mockReturnValue(`---
 slug: sample
@@ -135,11 +126,9 @@ category:
   });
 
   it("slugに一致するデータが存在しない", () => {
-    vi.mocked(fs.readdirSync).mockReturnValue([
-      "0001-sample.mdx",
-    ] as never);
+    vi.mocked(fs.readdirSync).mockReturnValue(["0001-sample.mdx"] as never);
 
-      vi.mocked(fs.readFileSync).mockReturnValue(`---
+    vi.mocked(fs.readFileSync).mockReturnValue(`---
 slug: sample
 name: サンプル
 img: /images/sample.jpg
@@ -150,14 +139,12 @@ category:
 `);
 
     const result = getCollectionBySlug("not-found");
-    
+
     expect(result).toBeNull();
   });
 
   it("Frontmatterのデータが不正な場合", () => {
-    vi.mocked(fs.readdirSync).mockReturnValue([
-      "0001-sample.mdx",
-    ] as never);
+    vi.mocked(fs.readdirSync).mockReturnValue(["0001-sample.mdx"] as never);
 
     vi.mocked(fs.readFileSync).mockReturnValue(`---
 slug: sample
@@ -170,5 +157,5 @@ category:
 `);
 
     expect(() => getCollectionBySlug("sample")).toThrow();
-  })
-})
+  });
+});

@@ -1,8 +1,4 @@
-
-import {
-  getAllCollections,
-  getCollectionBySlug,
-} from "./src/lib/collections";
+import { getAllCollections, getCollectionBySlug } from "./src/lib/collections";
 
 async function main() {
   console.log("===== Collection Read Test =====");

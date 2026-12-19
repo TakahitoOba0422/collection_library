@@ -7,9 +7,7 @@ import { useCollectionsSearch } from "./use-collections-search";
 describe("useCollectionsSearch", () => {
   describe("初期状態", () => {
     it("初期状態が正しく設定されている", () => {
-      const { result } = renderHook(() =>
-        useCollectionsSearch([])
-      );
+      const { result } = renderHook(() => useCollectionsSearch([]));
 
       expect(result.current.searchText).toBe("");
       expect(result.current.selectedCategories).toBe("all");
@@ -35,23 +33,15 @@ describe("useCollectionsSearch", () => {
         },
       ];
 
-      const { result } = renderHook(() =>
-        useCollectionsSearch(collections)
-      );
+      const { result } = renderHook(() => useCollectionsSearch(collections));
 
-      expect(result.current.categories).toEqual([
-        "all",
-        "figure",
-        "Art Toy",
-      ]);
+      expect(result.current.categories).toEqual(["all", "figure", "Art Toy"]);
     });
 
     it("カテゴリーがない場合はallだけになる", () => {
-      const { result } = renderHook(() =>
-        useCollectionsSearch([])
-      );
+      const { result } = renderHook(() => useCollectionsSearch([]));
 
-      expect(result.current.categories).toEqual(["all"])
+      expect(result.current.categories).toEqual(["all"]);
     });
   });
 
@@ -74,9 +64,7 @@ describe("useCollectionsSearch", () => {
 
       const searchText = "サンプル";
 
-      const { result } = renderHook(() =>
-        useCollectionsSearch(collections)
-      );
+      const { result } = renderHook(() => useCollectionsSearch(collections));
 
       act(() => {
         result.current.setSearchText(searchText);
@@ -106,14 +94,12 @@ describe("useCollectionsSearch", () => {
 
       const searchText = "artist";
 
-      const { result } = renderHook(() =>
-        useCollectionsSearch(collections)
-      );
+      const { result } = renderHook(() => useCollectionsSearch(collections));
 
       act(() => {
         result.current.setSearchText(searchText);
       });
-      
+
       expect(result.current.sortedCollections).toHaveLength(1);
       expect(result.current.sortedCollections[0].artist).toBe("artist");
     });
@@ -138,14 +124,12 @@ describe("useCollectionsSearch", () => {
 
       const searchText = "brand";
 
-      const { result } = renderHook(() =>
-        useCollectionsSearch(collections)
-      );
+      const { result } = renderHook(() => useCollectionsSearch(collections));
 
       act(() => {
         result.current.setSearchText(searchText);
       });
-      
+
       expect(result.current.sortedCollections).toHaveLength(1);
       expect(result.current.sortedCollections[0].brand).toBe("brand");
     });
@@ -170,14 +154,12 @@ describe("useCollectionsSearch", () => {
 
       const searchText = "2026-03";
 
-      const { result } = renderHook(() =>
-        useCollectionsSearch(collections)
-      );
+      const { result } = renderHook(() => useCollectionsSearch(collections));
 
       act(() => {
         result.current.setSearchText(searchText);
       });
-      
+
       expect(result.current.sortedCollections).toHaveLength(1);
       expect(result.current.sortedCollections[0].release).toBe("2026-03");
     });
@@ -200,14 +182,12 @@ describe("useCollectionsSearch", () => {
 
       const searchText = "test-2";
 
-      const { result } = renderHook(() =>
-        useCollectionsSearch(collections)
-      );
+      const { result } = renderHook(() => useCollectionsSearch(collections));
 
       act(() => {
         result.current.setSearchText(searchText);
       });
-      
+
       expect(result.current.sortedCollections).toHaveLength(1);
       expect(result.current.sortedCollections[0].slug).toBe("test-2");
     });
@@ -230,14 +210,12 @@ describe("useCollectionsSearch", () => {
 
       const searchText = "abcd";
 
-      const { result } = renderHook(() =>
-        useCollectionsSearch(collections)
-      );
+      const { result } = renderHook(() => useCollectionsSearch(collections));
 
       act(() => {
         result.current.setSearchText(searchText);
       });
-      
+
       expect(result.current.sortedCollections).toHaveLength(2);
       expect(result.current.sortedCollections[0].name).toBe("AbCd");
       expect(result.current.sortedCollections[1].name).toBe("aBcD");
@@ -261,14 +239,12 @@ describe("useCollectionsSearch", () => {
 
       const searchText = "  sample  ";
 
-      const { result } = renderHook(() =>
-        useCollectionsSearch(collections)
-      );
+      const { result } = renderHook(() => useCollectionsSearch(collections));
 
       act(() => {
         result.current.setSearchText(searchText);
       });
-      
+
       expect(result.current.sortedCollections).toHaveLength(1);
       expect(result.current.sortedCollections[0].name).toBe("sample");
     });
@@ -293,14 +269,12 @@ describe("useCollectionsSearch", () => {
 
       const selectedCategories = "art toy";
 
-      const { result } = renderHook(() =>
-        useCollectionsSearch(collections)
-      );
+      const { result } = renderHook(() => useCollectionsSearch(collections));
 
       act(() => {
         result.current.setSelectedCategories(selectedCategories);
       });
-      
+
       expect(result.current.sortedCollections).toHaveLength(1);
       expect(result.current.sortedCollections[0].name).toBe("test");
     });
@@ -323,14 +297,12 @@ describe("useCollectionsSearch", () => {
 
       const selectedCategories = "all";
 
-      const { result } = renderHook(() =>
-        useCollectionsSearch(collections)
-      );
+      const { result } = renderHook(() => useCollectionsSearch(collections));
 
       act(() => {
         result.current.setSelectedCategories(selectedCategories);
       });
-      
+
       expect(result.current.sortedCollections).toHaveLength(2);
       expect(result.current.sortedCollections[0].name).toBe("sample");
       expect(result.current.sortedCollections[1].name).toBe("test");
@@ -363,47 +335,39 @@ describe("useCollectionsSearch", () => {
     ];
 
     it("登録順を維持する", () => {
-      const { result } = renderHook(() =>
-        useCollectionsSearch(collections)
-      );
+      const { result } = renderHook(() => useCollectionsSearch(collections));
 
-      expect(
-        result.current.sortedCollections.map((item) => item.name)
-      ).toEqual(["C", "A", "B"]);
+      expect(result.current.sortedCollections.map((item) => item.name)).toEqual(
+        ["C", "A", "B"]
+      );
     });
 
     it("名前の昇順でソートできる", () => {
-      const { result } = renderHook(() =>
-        useCollectionsSearch(collections)
-      );
+      const { result } = renderHook(() => useCollectionsSearch(collections));
 
       act(() => {
         result.current.setSelectSort("nameAsc");
       });
 
-      expect(
-        result.current.sortedCollections.map((item) => item.name)
-      ).toEqual(["A", "B", "C"]);
+      expect(result.current.sortedCollections.map((item) => item.name)).toEqual(
+        ["A", "B", "C"]
+      );
     });
 
     it("名前の降順でソートできる", () => {
-      const { result } = renderHook(() =>
-        useCollectionsSearch(collections)
-      );
+      const { result } = renderHook(() => useCollectionsSearch(collections));
 
       act(() => {
         result.current.setSelectSort("nameDesc");
       });
 
-      expect(
-        result.current.sortedCollections.map((item) => item.name)
-      ).toEqual(["C", "B", "A"]);
+      expect(result.current.sortedCollections.map((item) => item.name)).toEqual(
+        ["C", "B", "A"]
+      );
     });
 
     it("発売日の古い順でソートできる", () => {
-      const { result } = renderHook(() =>
-        useCollectionsSearch(collections)
-      );
+      const { result } = renderHook(() => useCollectionsSearch(collections));
 
       act(() => {
         result.current.setSelectSort("yearAsc");
@@ -415,9 +379,7 @@ describe("useCollectionsSearch", () => {
     });
 
     it("発売日の新しい順でソートできる", () => {
-      const { result } = renderHook(() =>
-        useCollectionsSearch(collections)
-      );
+      const { result } = renderHook(() => useCollectionsSearch(collections));
 
       act(() => {
         result.current.setSelectSort("yearDesc");
@@ -453,25 +415,23 @@ describe("useCollectionsSearch", () => {
         },
       ];
 
-      const { result } = renderHook(() =>
-        useCollectionsSearch(data)
-      );
+      const { result } = renderHook(() => useCollectionsSearch(data));
 
       act(() => {
         result.current.setSelectSort("yearAsc");
       });
 
-      expect(
-        result.current.sortedCollections.map((item) => item.name)
-      ).toEqual(["B", "C", "A"]);
+      expect(result.current.sortedCollections.map((item) => item.name)).toEqual(
+        ["B", "C", "A"]
+      );
 
       act(() => {
         result.current.setSelectSort("yearDesc");
       });
 
-      expect(
-        result.current.sortedCollections.map((item) => item.name)
-      ).toEqual(["C", "B", "A"]);
+      expect(result.current.sortedCollections.map((item) => item.name)).toEqual(
+        ["C", "B", "A"]
+      );
     });
   });
 
@@ -492,9 +452,7 @@ describe("useCollectionsSearch", () => {
         },
       ];
 
-      const { result } = renderHook(() =>
-        useCollectionsSearch(collections)
-      );
+      const { result } = renderHook(() => useCollectionsSearch(collections));
 
       // 検索条件を変更
       act(() => {
@@ -519,9 +477,9 @@ describe("useCollectionsSearch", () => {
       expect(result.current.selectedCategories).toBe("all");
       expect(result.current.selectSort).toBe("default");
       expect(result.current.sortedCollections).toHaveLength(2);
-      expect(
-        result.current.sortedCollections.map((item) => item.name)
-      ).toEqual(["Sample", "Test"]);
+      expect(result.current.sortedCollections.map((item) => item.name)).toEqual(
+        ["Sample", "Test"]
+      );
     });
   });
 });

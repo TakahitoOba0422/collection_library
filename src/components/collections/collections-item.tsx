@@ -25,5 +25,5 @@ export default function CollectionItem({ collection }: Props) {
         </div>
       </Link>
     </li>
-  )
+  );
 }
