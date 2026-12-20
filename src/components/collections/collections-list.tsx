@@ -39,11 +39,21 @@ export function CollectionsList({ collections }: Props) {
       <div className="mt-5 text-right">
         <p>件数：{sortedCollections.length}件</p>
       </div>
-      <ul className="grid grid-cols-1 gap-10 md:grid-cols-3 mt-5 mb-7">
-        {sortedCollections.map((collection) => (
-          <CollectionItem key={collection.slug} collection={collection} />
-        ))}
-      </ul>
+      {collections.length === 0 ? (
+        <p className="mt-5 mb-7">コレクションが存在しません。</p>
+      ) : sortedCollections.length === 0 ? (
+        <p className="mt-5 mb-7">
+          コレクションが見つかりませんでした。
+          <br />
+          検索条件を変えて、もう一度お試しください。
+        </p>
+      ) : (
+        <ul className="grid grid-cols-1 gap-10 md:grid-cols-3 mt-5 mb-7">
+          {sortedCollections.map((collection) => (
+            <CollectionItem key={collection.slug} collection={collection} />
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
