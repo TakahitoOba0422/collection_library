@@ -48,7 +48,7 @@ export function CollectionsList({ collections }: Props) {
           検索条件を変えて、もう一度お試しください。
         </p>
       ) : (
-        <ul className="grid grid-cols-1 gap-10 md:grid-cols-3 mt-5 mb-7">
+        <ul className="grid grid-cols-2 gap-5 md:gap-10 md:grid-cols-3 mt-5 mb-7">
           {sortedCollections.map((collection) => (
             <CollectionItem key={collection.slug} collection={collection} />
           ))}
