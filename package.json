@@ -10,7 +10,8 @@
     "test:collections": "tsx test-collections.ts",
     "test": "vitest",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "images:convert": "py scripts/convert-images.py"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
