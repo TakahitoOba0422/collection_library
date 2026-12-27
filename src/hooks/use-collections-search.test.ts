@@ -433,6 +433,78 @@ describe("useCollectionsSearch", () => {
         ["C", "B", "A"]
       );
     });
+
+    it("年のみのデータを含めて発売日の古い順にソートできる", () => {
+      const data = [
+        {
+          slug: "sample",
+          name: "A",
+          img: "/images/sample.jpg",
+          release: "2025-03",
+          category: ["figure"],
+        },
+        {
+          slug: "sample-2",
+          name: "B",
+          img: "/images/sample-2.jpg",
+          release: "2025",
+          category: ["figure"],
+        },
+        {
+          slug: "sample-3",
+          name: "C",
+          img: "/images/sample-3.jpg",
+          release: "2024",
+          category: ["figure"],
+        },
+      ];
+
+      const { result } = renderHook(() => useCollectionsSearch(data));
+
+      act(() => {
+        result.current.setSelectSort("yearAsc");
+      });
+
+      expect(
+        result.current.sortedCollections.map((item) => item.release)
+      ).toEqual(["2024", "2025", "2025-03"]);
+    });
+
+    it("年のみのデータを含めて発売日の新しい順にソートできる", () => {
+      const data = [
+        {
+          slug: "sample",
+          name: "A",
+          img: "/images/sample.jpg",
+          release: "2025-03",
+          category: ["figure"],
+        },
+        {
+          slug: "sample-2",
+          name: "B",
+          img: "/images/sample-2.jpg",
+          release: "2025",
+          category: ["figure"],
+        },
+        {
+          slug: "sample-3",
+          name: "C",
+          img: "/images/sample-3.jpg",
+          release: "2024",
+          category: ["figure"],
+        },
+      ];
+
+      const { result } = renderHook(() => useCollectionsSearch(data));
+
+      act(() => {
+        result.current.setSelectSort("yearDesc");
+      });
+
+      expect(
+        result.current.sortedCollections.map((item) => item.release)
+      ).toEqual(["2025-03", "2025", "2024"]);
+    });
   });
 
   describe("検索条件のクリア", () => {
