@@ -58,7 +58,7 @@ export default async function CollectionDetailPage({ params }: Props) {
               {collection.category.map((category) => (
                 <span
                   key={category}
-                  className="rounded bg-gray-100 px-3 py-1 text-sm"
+                  className="rounded bg-gray-100 dark:bg-gray-800 px-3 py-1 text-sm"
                 >
                   {category}
                 </span>

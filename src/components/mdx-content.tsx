@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import { remarkImageGrid } from "@/lib/remark-image-grid";
 
 type Props = {
   source: string;
@@ -21,7 +22,7 @@ function MdxImage({ src, alt }: MdxImageProps) {
       alt={alt ?? ""}
       width={1200}
       height={800}
-      className="h-auto w-full max-w-full md:w-1/2"
+      className="h-auto w-full max-w-full"
     />
   );
 }
@@ -33,6 +34,11 @@ export function MDXContent({ source }: Props) {
         source={source}
         components={{
           img: MdxImage,
+        }}
+        options={{
+          mdxOptions: {
+            remarkPlugins: [remarkImageGrid],
+          },
         }}
       />
     </article>

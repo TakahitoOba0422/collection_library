@@ -55,11 +55,13 @@ category: []
 
 ### Release Rules
 
-- `release` は `YYYY-MM` 形式で統一する
-- 例：`2026-03`
+- `release` は `YYYY` または `YYYY-MM` 形式で記述する
+- 年月が分かる場合は `YYYY-MM` 形式で記述する
+- 年だけ分かる場合は `YYYY` 形式で記述する
 - 年月が不明な場合は空文字にする
+- 年だけの場合は、その年の1月相当としてソートする
 - 発売日まで分かる場合でも、`release` には年月のみを記述する
-- 具体的な発売日（YYYY-MM-DD）は Description に記述する
+- 具体的な発売日（`YYYY-MM-DD`）は Description に記述する
 
 ## 4. Description
 

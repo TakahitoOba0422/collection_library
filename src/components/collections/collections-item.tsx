@@ -19,7 +19,7 @@ export default function CollectionItem({ collection }: Props) {
             className="aspect-square w-full object-cover transition group-hover:opacity-90"
           />
 
-          <h2 className="mt-2 text-base font-medium text-gray-800">
+          <h2 className="mt-2 text-base font-medium text-foreground">
             {collection.name}
           </h2>
         </div>
