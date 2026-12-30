@@ -7,7 +7,16 @@ register_heif_opener()
 SOURCE_DIR = Path("original-images")
 OUTPUT_DIR = Path("public/images")
 
-SUPPORTED_FORMATS = {".heic", ".heif", ".jpg", ".jpeg", ".png"}
+SUPPORTED_FORMATS = {
+    ".heic",
+    ".heif",
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp",
+}
+
+MAX_SIZE = (1600, 1600)
 
 for source in SOURCE_DIR.rglob("*"):
     if source.suffix.lower() not in SUPPORTED_FORMATS:
@@ -20,7 +29,12 @@ for source in SOURCE_DIR.rglob("*"):
 
     with Image.open(source) as image:
         if image.mode not in ("RGB", "RGBA"):
-            image = image.convert("RGBA" if "A" in image.getbands() else "RGB")
+            image = image.convert(
+                "RGBA" if "A" in image.getbands() else "RGB"
+            )
+
+        # 縦横比を維持して最大1600pxにリサイズ
+        image.thumbnail(MAX_SIZE, Image.Resampling.LANCZOS)
 
         image.save(output_path, "WEBP", quality=85)
 
