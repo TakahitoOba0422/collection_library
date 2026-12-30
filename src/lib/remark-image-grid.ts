@@ -19,7 +19,23 @@ export function remarkImageGrid() {
             value: "grid grid-cols-1 gap-5 md:grid-cols-2",
           },
         ],
-        children: imageGroup,
+        children: imageGroup.map((image) => ({
+          type: "mdxJsxFlowElement",
+          name: "MdxImage",
+          attributes: [
+            {
+              type: "mdxJsxAttribute",
+              name: "src",
+              value: image.url,
+            },
+            {
+              type: "mdxJsxAttribute",
+              name: "alt",
+              value: image.alt ?? "",
+            },
+          ],
+          children: [],
+        })),
       });
 
       imageGroup = [];

@@ -12,9 +12,7 @@ type MdxImageProps = {
 };
 
 function MdxImage({ src, alt }: MdxImageProps) {
-  if (!src) {
-    return null;
-  }
+  if (!src) return null;
 
   return (
     <CommonImage
@@ -33,6 +31,7 @@ export function MDXContent({ source }: Props) {
       <MDXRemote
         source={source}
         components={{
+          MdxImage,
           img: MdxImage,
         }}
         options={{
