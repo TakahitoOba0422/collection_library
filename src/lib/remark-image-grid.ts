@@ -1,10 +1,10 @@
-import type { Root, Paragraph } from "mdast";
+import type { Root, Image } from "mdast";
 
 export function remarkImageGrid() {
   return (tree: Root) => {
     const newChildren: Root["children"] = [];
 
-    let imageGroup: Paragraph[] = [];
+    let imageGroup: Image[] = [];
 
     const flushImageGroup = () => {
       if (imageGroup.length === 0) return;
@@ -19,7 +19,23 @@ export function remarkImageGrid() {
             value: "grid grid-cols-1 gap-5 md:grid-cols-2",
           },
         ],
-        children: imageGroup,
+        children: imageGroup.map((image) => ({
+          type: "mdxJsxFlowElement",
+          name: "MdxImage",
+          attributes: [
+            {
+              type: "mdxJsxAttribute",
+              name: "src",
+              value: image.url,
+            },
+            {
+              type: "mdxJsxAttribute",
+              name: "alt",
+              value: image.alt ?? "",
+            },
+          ],
+          children: [],
+        })),
       });
 
       imageGroup = [];
@@ -27,7 +43,9 @@ export function remarkImageGrid() {
 
     for (const node of tree.children) {
       if (node.type === "paragraph") {
-        const images = node.children.filter((child) => child.type === "image");
+        const images = node.children.filter(
+          (child): child is Image => child.type === "image"
+        );
 
         const isImageOnly =
           images.length > 0 &&
@@ -38,12 +56,7 @@ export function remarkImageGrid() {
           );
 
         if (isImageOnly) {
-          for (const image of images) {
-            imageGroup.push({
-              ...node,
-              children: [image],
-            });
-          }
+          imageGroup.push(...images);
           continue;
         }
       }

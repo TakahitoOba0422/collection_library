@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { remarkImageGrid } from "@/lib/remark-image-grid";
+import { CommonImage } from "@/components/shared/common-image";
 
 type Props = {
   source: string;
@@ -12,16 +12,14 @@ type MdxImageProps = {
 };
 
 function MdxImage({ src, alt }: MdxImageProps) {
-  if (!src) {
-    return null;
-  }
+  if (!src) return null;
 
   return (
-    <Image
+    <CommonImage
       src={src}
       alt={alt ?? ""}
       width={1200}
-      height={800}
+      height={1200}
       className="h-auto w-full max-w-full"
     />
   );
@@ -33,6 +31,7 @@ export function MDXContent({ source }: Props) {
       <MDXRemote
         source={source}
         components={{
+          MdxImage,
           img: MdxImage,
         }}
         options={{
