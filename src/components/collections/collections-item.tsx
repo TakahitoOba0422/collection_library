@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Collection } from "@/types/collection";
+import { CommonImage } from "@/components/shared/common-image";
 
 type Props = {
   collection: Collection;
@@ -11,7 +11,7 @@ export default function CollectionItem({ collection }: Props) {
     <li>
       <Link href={`/collections/${collection.slug}`}>
         <div>
-          <Image
+          <CommonImage
             src={collection.img}
             alt={collection.name}
             width={300}

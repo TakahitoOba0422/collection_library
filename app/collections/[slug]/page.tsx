@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import { getAllCollections, getCollectionBySlug } from "@/lib/collections";
-import { MDXContent } from "@/components/mdx-content";
+import { MDXContent } from "@/components/shared/mdx-content";
+import { CommonImage } from "@/components/shared/common-image";
 
 type Props = {
   params: Promise<{
@@ -29,7 +29,7 @@ export default async function CollectionDetailPage({ params }: Props) {
     <main className="mx-auto max-w-5xl py-10">
       <div className="grid gap-8 md:grid-cols-2">
         <div>
-          <Image
+          <CommonImage
             src={collection.img}
             alt={collection.name}
             width={800}
